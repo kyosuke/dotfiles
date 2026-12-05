@@ -25,28 +25,25 @@ make_bar() {
   printf "%s" "$bar"
 }
 
-# Context bar (4 chars):
-#   0-20%: white fills at 5% per char (4 chars = full at 20%)
-#   >20%:  full bar, red chars replace from left at 25% increments
+# Context bar (5 chars): クリア目安は50%
+#   0-50%: white fills at 10% per char (full at 50%)
+#   60%-:  red chars replace from left at 10% per char (all red at 100%)
 make_ctx_bar() {
   pct=$1
-  if [ "$pct" -le 20 ]; then
-    filled=$(( pct / 5 ))
-    empty=$(( 4 - filled ))
-    bar=""; i=0
-    while [ $i -lt $filled ]; do bar="${bar}█"; i=$(( i + 1 )); done
-    i=0
-    while [ $i -lt $empty ]; do bar="${bar}░"; i=$(( i + 1 )); done
-    printf "%s %d%%" "$bar" "$pct"
+  filled=$(( pct / 10 )); [ "$filled" -gt 5 ] && filled=5
+  red=$(( pct / 10 - 5 )); [ "$red" -lt 0 ] && red=0; [ "$red" -gt 5 ] && red=5
+  white=$(( filled - red ))
+  bar=""; i=0
+  while [ $i -lt "$red" ]; do bar="${bar}█"; i=$(( i + 1 )); done
+  [ "$red" -gt 0 ] && bar="\033[31m${bar}\033[0m"
+  i=0
+  while [ $i -lt "$white" ]; do bar="${bar}█"; i=$(( i + 1 )); done
+  i=$filled
+  while [ $i -lt 5 ]; do bar="${bar}░"; i=$(( i + 1 )); done
+  if [ "$red" -gt 0 ]; then
+    printf "%b \033[31m%d%%\033[0m" "$bar" "$pct"
   else
-    red=$(( pct / 25 ))
-    [ "$red" -gt 4 ] && red=4
-    white=$(( 4 - red ))
-    fb=""; i=0
-    while [ $i -lt "$red" ]; do fb="${fb}█"; i=$(( i + 1 )); done
-    wb=""; i=0
-    while [ $i -lt "$white" ]; do wb="${wb}█"; i=$(( i + 1 )); done
-    printf "\033[31m%s\033[0m%s \033[31m%d%%\033[0m" "$fb" "$wb" "$pct"
+    printf "%s %d%%" "$bar" "$pct"
   fi
 }
 
@@ -70,7 +67,7 @@ if [ -n "$used" ]; then
   used_int=$(printf "%.0f" "$used")
   ctx_part="󰧑 $(make_ctx_bar "$used_int")"
 else
-  ctx_part="󰧑 ░░░░ -%"
+  ctx_part="󰧑 ░░░░░ -%"
 fi
 
 five=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
