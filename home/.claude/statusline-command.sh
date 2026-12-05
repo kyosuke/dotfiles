@@ -13,18 +13,6 @@ if [ -n "$cwd" ]; then
   [ -n "$branch" ] && branch_part="󰘬 ${branch}  "
 fi
 
-# Helper: make_bar <percentage_int> <width>
-make_bar() {
-  pct=$1; width=$2
-  filled=$(( pct * width / 100 ))
-  empty=$(( width - filled ))
-  bar=""; i=0
-  while [ $i -lt $filled ]; do bar="${bar}█"; i=$(( i + 1 )); done
-  i=0
-  while [ $i -lt $empty ]; do bar="${bar}░"; i=$(( i + 1 )); done
-  printf "%s" "$bar"
-}
-
 # Context bar (5 chars): クリア目安は50%
 #   0-50%: white fills at 10% per char (full at 50%)
 #   60%-:  red chars replace from left at 10% per char (all red at 100%)
@@ -79,13 +67,13 @@ if [ -n "$five" ]; then
   five_int=$(printf "%.0f" "$five")
   reset_str=""
   [ "$five_int" -ge 25 ] && reset_str=$(format_reset_time "$five_resets")
-  rate_part="  󱑍 $(make_bar "$five_int" 4) ${five_int}%${reset_str}"
+  rate_part="  󱑍 ${five_int}%${reset_str}"
 fi
 if [ -n "$week" ]; then
   week_int=$(printf "%.0f" "$week")
   reset_str=""
   [ "$week_int" -ge 25 ] && reset_str=$(format_reset_time "$week_resets")
-  rate_part="${rate_part}  󰃭 $(make_bar "$week_int" 4) ${week_int}%${reset_str}"
+  rate_part="${rate_part}  󰃭 ${week_int}%${reset_str}"
 fi
 
 printf "󰉋 %s  %s󰚩 %s  %s%s" "$dirname" "$branch_part" "$model" "$ctx_part" "$rate_part"
