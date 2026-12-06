@@ -1,6 +1,9 @@
 # PATH は .zshenv で組み立てる。ターミナルも herdr もログインシェル(zsh)を通して fish を起動するので、ここでは足さない。
 # fish_add_path はユニバーサル変数へ書き込み、設定から消した後も fish_variables にパスが残り続ける。
 
+# 起動時のウェルカムメッセージを出さない
+set -g fish_greeting
+
 # Editor
 set -gx EDITOR "code --wait"
 
