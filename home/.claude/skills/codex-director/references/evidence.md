@@ -24,6 +24,7 @@
 | 2026-10-28 | Codex アプリ内では herdr・Orca が無く使えなかったため、「見えなくてもいいのでとりあえず使える方法」として `codex exec` を最後のランナーに加える。承認は auto-reviewer へ回して固まらせない | `../SKILL.md` / `runner-exec.md` / `recovery.md` |
 | 2026-11-22 | Orca bot のコード委任をネスト方式へ替える。bot は Claude の worker を立てるだけにし、worker が director として codex-director で Codex を起動・検収する。Orca 標準の bot の規則（コード作業は worker へ渡す）と、bot 自身が director になる旧手順が矛盾していたため。旧 reference（`runner-orca-bot`）を削除 | `~/.claude/CLAUDE.md` / `../SKILL.md` / `runner-orca.md` |
 | 2026-11-22 | GPT-6.2 の公開を受け、推論量は据え置いてモデルだけ 6.2 系へ揃える。`dev-high` / `dev-xhigh` を `gpt-6.2-sol`、`dev-max` を `gpt-6.2-astra` にする。6.2 Sol は評価が割れているが「新しいの試してみないとわからない」。`gpt-6.1-terra` は採らない | `../SKILL.md` / `ordering.md` / `runner-herdr.md` / `runner-orca.md` / `runner-exec.md` |
+| 2026-12-12 | GPT-6.3 Astra の公開を受け、4段に組み替える。`dev-xhigh`（`gpt-6.2-sol` + `high`）を廃止し、`dev-max` を `gpt-6.3-astra` + `high`（Fast なし）にする。`dev-low`〜`dev-high` は据え置き。`dev-max` の許可制は「乱発されない仕組みがあれば外してよい」を受け、上げる条件を締めて外す | `../SKILL.md` / `ordering.md` / `execution.md` / `runner-herdr.md` / `runner-orca.md` / `runner-exec.md` |
 
 ## 試験運用の記録（終了）
 
@@ -45,9 +46,9 @@
 
 **`luna` の報告の裏取り。** 既存の分岐が例外を再生成すると報告したが、実際は呼び出しが `try` の外にあり再生成されなかった。同種の食い違いを `sol` は前の発注で自力で3件見つけていた。
 
-**`luna` が全体の監査を浅く済ませた例（2026-10-07）。** 社内の TypeScript リポジトリのテスト整理（37ファイル・約18,000行・宣言507件、目標は宣言の1割＝51件の削除）で、候補の洗い出しを `dev-default` に出した。手順・目標・止める条件・候補ごとに求める根拠は依頼文で決め切っていた。返った候補は5件で、すべて1ファイルの約200行の範囲に集まっていた。届かない理由は領域ごとの一般論で、個々のテストを照合した記述は無かった。根拠の付いた候補の故障実験は実際に通っており、手を抜いたのは走査の範囲である。同じ目的の依頼文を `dev-xhigh` へ出すと、37ファイルそれぞれの約束を書き出したうえで20件を削除し、9件の故障実験まで行った（ディレクター側でも4件を壊して確かめ、すべて検出された）。所要は約40分。ユーザーの見立ては「やることが明確なただの作業なら `luna` で問題ない」で、対象を列挙せず全体から選ばせる依頼が射程の外にある。`ordering.md` の「判断を任せる条件」には、こうした発注を一括で出す前にユーザーへ諮るとあり、このときは諮らずに `dev-default` で出していた。
+**`luna` が全体の監査を浅く済ませた例（2026-10-07）。** 社内の TypeScript リポジトリのテスト整理（37ファイル・約18,000行・宣言507件、目標は宣言の1割＝51件の削除）で、候補の洗い出しを `dev-default` に出した。手順・目標・止める条件・候補ごとに求める根拠は依頼文で決め切っていた。返った候補は5件で、すべて1ファイルの約200行の範囲に集まっていた。届かない理由は領域ごとの一般論で、個々のテストを照合した記述は無かった。根拠の付いた候補の故障実験は実際に通っており、手を抜いたのは走査の範囲である。同じ目的の依頼文を当時の `dev-xhigh` へ出すと、37ファイルそれぞれの約束を書き出したうえで20件を削除し、9件の故障実験まで行った（ディレクター側でも4件を壊して確かめ、すべて検出された）。所要は約40分。ユーザーの見立ては「やることが明確なただの作業なら `luna` で問題ない」で、対象を列挙せず全体から選ばせる依頼が射程の外にある。`ordering.md` の「判断を任せる条件」には、こうした発注を一括で出す前にユーザーへ諮るとあり、このときは諮らずに `dev-default` で出していた。
 
-**削除の代わりのテストを、条件を厳しくする変異だけで確かめた抜け（2026-10-08）。** 上の `dev-xhigh` は、JST 週境界のテストを消す根拠に「`>=` を `>` に変えると代わりのテストが落ちる」を挙げ、ディレクターも同じ向きで確かめて通した。条件を外す変異（下限を消す）では、代わりのテストは落ちなかった。後段にも期間外を除く処理があり、広がった分を吸収していたためである。後のレビュー（`gpt-6.1-sol` + `high`）がこれを指摘し、1本を戻した。範囲や権限の条件を検証するテストを消すときは、条件を厳しくする変異と緩める変異の両方を入れる。
+**削除の代わりのテストを、条件を厳しくする変異だけで確かめた抜け（2026-10-08）。** 当時の `dev-xhigh`（`gpt-6.1-sol` + `high`）は、JST 週境界のテストを消す根拠に「`>=` を `>` に変えると代わりのテストが落ちる」を挙げ、ディレクターも同じ向きで確かめて通した。条件を外す変異（下限を消す）では、代わりのテストは落ちなかった。後段にも期間外を除く処理があり、広がった分を吸収していたためである。後のレビュー（`gpt-6.1-sol` + `high`）がこれを指摘し、1本を戻した。範囲や権限の条件を検証するテストを消すときは、条件を厳しくする変異と緩める変異の両方を入れる。
 
 **単価（2026-07-30 の値下げ後、2026-07-31 確認）。** 100万トークンあたりの出力単価は `luna` $1.2 / `terra` $12 / `sol` $30、入力は $0.2 / $2 / $5（[OpenAI の告知](https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/)）。`luna` は `sol` の25分の1で、推論量を `max` まで上げても桁が違う。倍率は入力にも同じだけ効くので、一次資料の通読や広域の走査を `sol` へ出すと週次リミットを1タスクで使い切る（2026-08-12、ユーザーからの指示）。
 
@@ -99,12 +100,19 @@
 | Agents' Last Exam v1.1 | 73.0% / $1.32（`max`） | 72.5% | 78.3% / $2.89 | 73.1% / $8.99 |
 | AA Coding Agent Index v2.1（Codex） | 50（6.1 から −3） | 53 | 53 | — |
 
-- 6.2 Sol は指標で勝ち負けが割れ、根拠にしてきた DeepSWE では後退している。OpenAI の公表は 6.2 が上。試してみないと分からないというユーザーの判断で差し替えた。推論量ごとの DeepSWE 値が出たら `dev-high`（`low`）と `dev-xhigh`（`high`）の置き場所を見直す。
+- 6.2 Sol は指標で勝ち負けが割れ、根拠にしてきた DeepSWE では後退している。OpenAI の公表は 6.2 が上。試してみないと分からないというユーザーの判断で差し替えた。推論量ごとの DeepSWE 値が出たら `dev-high`（`low`）と当時の `dev-xhigh`（`high`）の置き場所を見直す。
 - 6.2 Astra は公表値の範囲で GPT-6 Astra を上回り、1タスクのコストは3分の1未満。置き換えの不利が無い。
 - `gpt-6.1-terra` + `medium` を `dev-high` に置く案は採らなかった。Terminal-Bench 4.0 で `medium` 35.8%（6.1 Sol `medium` 52.7%）、`low` での誤答率 16.7%（6.1 Sol 7.7%）で、OpenAI もソフトウェア開発には Sol / Astra を勧めている。
 - 2026-11-22 時点で Orca の `models_cache.json` は 2026-10-11 取得のままで 6.2 が載っていないが、Orca から `dev-high` / `dev-max` の引数（`-s read-only` 付き）で起動すると、どちらも返事が返った。実行ログの `turn_context` には指定どおりのモデル・推論量・`auto_review` が載り、Sol のフッターには `fast` が出た。
 
 出典（2026-11-22参照）: [DataCamp](https://www.datacamp.com/blog/gpt-6-2-astra-and-sol)、[DataCamp（Sol vs Opus 5.5）](https://www.datacamp.com/blog/gpt-6-2-sol-vs-claude-opus-5-5)、[geotoolbox](https://geotoolbox.ai/blog/gpt-6-2)、[Atomic Agent](https://atomicagent.io/blog/gpt-6-2/)、[OpenAI Community](https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531)、[Emergent（Terra）](https://emergent.sh/learn/gpt-6-1-terra-benchmarks)。
+
+**GPT-6.3 Astra と4段への組み替え（2026-12-12 確認）。** `gpt-6.3-astra` は 2026-12-11 公開。codex-cli 0.177.3 の `codex debug models` に載り、推論量 `low` / `medium` / `high` / `xhigh` / `max` / `ultra` / `persistent`、既定 `low`、`priority`（Fast、2倍速）への対応を確認した。カタログ説明は `gpt-6.2-astra` が “Previous generation model” に変わっていた。標準単価（100万トークンあたり、入力 / キャッシュ入力 / 出力）は `gpt-6.3-astra` と `gpt-6.2-astra` がともに $8 / $0.40 / $40、`gpt-6.2-sol` が $2 / $0.10 / $10、`gpt-6-luna` が $0.10 / $0.01 / $0.50。Fast はいずれも標準のちょうど2倍（[OpenAI 料金表](https://developers.openai.com/api/docs/pricing)）。Codex の Plus / Pro / Business では 6.3 Astra の使用枠が 6.2 Astra の3倍になった（[OpenAI 発表](https://openai.com/index/introducing-gpt-6-3-astra/)）。Artificial Analysis の第三者計測では、Astra `max` が 6.3 で指数64 / 1タスク $6.13、6.2 で62 / $4.00。Sol は `low` 41 / `medium` 53 / `high` 55 / `xhigh` 56 / `max` 57、`max` の1タスク $1.01。6.3 Astra の `low`〜`xhigh` の推論量別スコアは掲載されず、`persistent` は63で `xhigh` と `max` の間（[Artificial Analysis: GPT-6.3 Astra](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence)、[Sol の推論量別集計](https://www.eesel.ai/blog/gpt-6-2-sol)）。実起動は `codex exec -s read-only -m gpt-6.3-astra -c model_reasoning_effort=low -c service_tier=priority` で応答を確認した。存在しない ID `gpt-6.3-astrax` は ChatGPT アカウントで未対応というエラーになった。
+
+- 6.3 Astra は 6.2 Astra と同額の後継で、`max` の Artificial Analysis 指数は +2。置き換えの不利が無い。
+- 6.3 Astra の推論量ごとの公表値は無い。`high` はユーザーの判断で、値が出たら見直す。
+- 旧 `dev-xhigh`（6.2 Sol + `high`、Artificial Analysis 指数55）はユーザーの判断で廃止した。参考までに、Sol は `high` から上の伸びが小さい（`max` でも57）。
+- 許可制を外した代わりに、`dev-high` で落ちた事実を条件にし、1作業1回までにした（`ordering.md`）。最初から `dev-max` を出す、何度も上げ直す、という使い方を条件で塞ぐ。
 
 ただし発注1件のコストは、差し戻し1回で発生するディレクター側の検収サイクル（差分の読み直し、テストの再実行、追加の依頼文）より小さい。安いから下げるのではなく、依頼文で迷う余地を消せたから下げる。単価は判定の順序を覆さない。`models_cache.json` に単価は載っていないので、この数値は確認日つきの参考であり、判断に効くほどの差を感じたら出典を引き直す。サブスクリプション経由の実行では、請求は単価ではなくクレジット消費になる。
 
@@ -231,7 +239,7 @@ Orca 1.4.219、`gpt-6.1-sol` + `high` + `-s read-only`、cwd は dotfiles。
 
 ## Orca の実行ログと起動（2026-10-07 実測）
 
-`dev-default` と `dev-xhigh` をネットワークを開けて社内の TypeScript リポジトリで起動した。
+`dev-default` と当時の `dev-xhigh` をネットワークを開けて社内の TypeScript リポジトリで起動した。
 
 - **auto-reviewer のログ。** `approvals_reviewer=auto_review` で動くと、auto-reviewer が依頼文を含む自分の rollout を、本体と同じ起動時刻（ファイル名の時刻部分が同じ）で書いた。依頼文の先頭行で探して名前の最新を取るとこちらを掴み、`task_complete.last_agent_message` は審査結果の JSON（`{"risk_level":"low",…}`）だった。`turn_context.model` が `codex-auto-review`、`sandbox_policy` が `read-only` なので、それで除ける。
 - **時間切れの返り値。** `wait --for tui-idle --timeout-ms 560000` が時間切れで返ったとき、`satisfied` は `false` ではなく `null` だった（3回）。実行ログの最後は `task_started` のままだった。この記録も `.result.satisfied` を読んだパス違いだった可能性が高く、実際の状態は `result.wait.satisfied` にある。
