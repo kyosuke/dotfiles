@@ -47,7 +47,7 @@ Codex が独自の基準で進めないよう、完了・不合格条件と判�
 |---|---|---|
 | `dev-low` | `gpt-6-luna` + `low` + Fast | やることが依頼文で一意に決まる作業。収集役 |
 | `dev-default` | `gpt-6-luna` + `high` + Fast | 既定。迷ったらここ |
-| `dev-high` | `gpt-6.2-sol` + `low` + Fast | 構造の理解が要る、影響範囲が広い、正しさの判定が難しい実装 |
+| `dev-high` | `gpt-6.2-sol` + `high` | 構造の理解が要る、影響範囲が広い、正しさの判定が難しい実装 |
 | `dev-max` | `gpt-6.3-astra` + `high` | `dev-high` で合格しなかった実装と、絞り込んだ材料からの判断。上げる条件は `references/ordering.md` |
 
 この表がプロファイルの定義である。herdr・Orca・exec の reference は起動引数へ展開した表を持つので、プロファイルを変えたら4つとも直す。
