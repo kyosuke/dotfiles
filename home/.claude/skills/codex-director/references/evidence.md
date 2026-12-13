@@ -26,6 +26,7 @@
 | 2026-11-22 | GPT-6.2 の公開を受け、推論量は据え置いてモデルだけ 6.2 系へ揃える。`dev-high` / `dev-xhigh` を `gpt-6.2-sol`、`dev-max` を `gpt-6.2-astra` にする。6.2 Sol は評価が割れているが「新しいの試してみないとわからない」。`gpt-6.1-terra` は採らない | `../SKILL.md` / `ordering.md` / `runner-herdr.md` / `runner-orca.md` / `runner-exec.md` |
 | 2026-12-12 | GPT-6.3 Astra の公開を受け、4段に組み替える。`dev-xhigh`（`gpt-6.2-sol` + `high`）を廃止し、`dev-max` を `gpt-6.3-astra` + `high`（Fast なし）にする。`dev-low` / `dev-default` は据え置き。`dev-max` の許可制は「乱発されない仕組みがあれば外してよい」を受け、上げる条件を締めて外す | `../SKILL.md` / `ordering.md` / `execution.md` / `runner-herdr.md` / `runner-orca.md` / `runner-exec.md` |
 | 2026-12-13 | `dev-high` を `gpt-6.2-sol` + `high`、Fast なしへ替える。luna + `high` でできない作業を担うので推論を下げず、Fast はやめてコストを抑える | `../SKILL.md` / `ordering.md` / `runner-herdr.md` / `runner-orca.md` / `runner-exec.md` |
+| 2026-12-13 | codex-director から起動する Codex に `--dangerously-bypass-hook-trust` を付ける。Hooks need review で委任が止まるため。対象はオーナー管理の hooks.json と導入済みプラグインに限り、新しいプラグインの導入時は見直す | `execution.md` / `runner-orca.md` / `runner-herdr.md` / `runner-exec.md` |
 
 ## 試験運用の記録（終了）
 

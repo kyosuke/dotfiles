@@ -22,7 +22,7 @@ herdr も Orca も無いとき（Codex アプリ内のターミナルなど）�
 どれにも共通で次を足す。以下では、プロファイルの引数にこれを足したものを「起動引数」と呼ぶ。
 
 ```
--c approval_policy=on-request -c approvals_reviewer=auto_review -c sandbox_mode=<workspace-write|read-only>
+-c approval_policy=on-request -c approvals_reviewer=auto_review -c sandbox_mode=<workspace-write|read-only> --dangerously-bypass-hook-trust
 ```
 
 プロファイルの定義は `../SKILL.md`、`service_tier` の語彙は `execution.md`。
