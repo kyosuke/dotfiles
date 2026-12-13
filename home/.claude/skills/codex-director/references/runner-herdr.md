@@ -27,10 +27,10 @@ herdr にプロファイルの仕組みは無い。`../SKILL.md` で選んだプ
 
 | プロファイル | herdr で渡す引数 |
 |---|---|
-| `dev-low` | `-m gpt-6-luna -c model_reasoning_effort=low -c service_tier=priority -c approvals_reviewer=auto_review` |
-| `dev-default` | `-m gpt-6-luna -c model_reasoning_effort=high -c service_tier=priority -c approvals_reviewer=auto_review` |
-| `dev-high` | `-m gpt-6.2-sol -c model_reasoning_effort=high -c service_tier=default -c approvals_reviewer=auto_review` |
-| `dev-max` | `-m gpt-6.3-astra -c model_reasoning_effort=high -c service_tier=default -c approvals_reviewer=auto_review` |
+| `dev-low` | `-m gpt-6-luna -c model_reasoning_effort=low -c service_tier=priority -c approvals_reviewer=auto_review --dangerously-bypass-hook-trust` |
+| `dev-default` | `-m gpt-6-luna -c model_reasoning_effort=high -c service_tier=priority -c approvals_reviewer=auto_review --dangerously-bypass-hook-trust` |
+| `dev-high` | `-m gpt-6.2-sol -c model_reasoning_effort=high -c service_tier=default -c approvals_reviewer=auto_review --dangerously-bypass-hook-trust` |
+| `dev-max` | `-m gpt-6.3-astra -c model_reasoning_effort=high -c service_tier=default -c approvals_reviewer=auto_review --dangerously-bypass-hook-trust` |
 
 プロファイルの定義は `../SKILL.md` の表にある。プロファイルが変わったらこの表を直す。
 

@@ -12,10 +12,10 @@ Codex は `terminal create --command` で起動引数ごと立ち上げ、プロ
 
 | プロファイル | `--command` に書く Codex の起動 |
 |---|---|
-| `dev-low` | `codex -m gpt-6-luna -c model_reasoning_effort=low -c service_tier=priority -c approvals_reviewer=auto_review` |
-| `dev-default` | `codex -m gpt-6-luna -c model_reasoning_effort=high -c service_tier=priority -c approvals_reviewer=auto_review` |
-| `dev-high` | `codex -m gpt-6.2-sol -c model_reasoning_effort=high -c service_tier=default -c approvals_reviewer=auto_review` |
-| `dev-max` | `codex -m gpt-6.3-astra -c model_reasoning_effort=high -c service_tier=default -c approvals_reviewer=auto_review` |
+| `dev-low` | `codex -m gpt-6-luna -c model_reasoning_effort=low -c service_tier=priority -c approvals_reviewer=auto_review --dangerously-bypass-hook-trust` |
+| `dev-default` | `codex -m gpt-6-luna -c model_reasoning_effort=high -c service_tier=priority -c approvals_reviewer=auto_review --dangerously-bypass-hook-trust` |
+| `dev-high` | `codex -m gpt-6.2-sol -c model_reasoning_effort=high -c service_tier=default -c approvals_reviewer=auto_review --dangerously-bypass-hook-trust` |
+| `dev-max` | `codex -m gpt-6.3-astra -c model_reasoning_effort=high -c service_tier=default -c approvals_reviewer=auto_review --dangerously-bypass-hook-trust` |
 
 プロファイルの定義は `../SKILL.md` の表にある。プロファイルが変わったらこの表を直す。
 
@@ -31,7 +31,7 @@ Fast の値の語彙は `execution.md`。
 
 ```bash
 orca terminal create --worktree active --title <タスク名> \
-  --command 'codex -m gpt-6-luna -c model_reasoning_effort=high -c service_tier=priority -c approvals_reviewer=auto_review' --json
+  --command 'codex -m gpt-6-luna -c model_reasoning_effort=high -c service_tier=priority -c approvals_reviewer=auto_review --dangerously-bypass-hook-trust' --json
 ```
 
 返った `result.terminal.handle` を宛先に使い、ログ特定用に起動時刻を控える。dispatch された worker で discoverable の警告が出ても起動は成功しており、`orca terminal focus --terminal <handle>`（`terminal switch` の別名）で解消する（`evidence.md`）。
