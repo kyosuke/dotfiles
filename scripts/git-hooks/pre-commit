@@ -5,10 +5,13 @@
 # 公開しないよう .git/info/allowed-repo-names（1行1件、コミットしない）に書く。
 
 set -eu
+set -o pipefail
 
 # 平文の秘密情報（トークン・鍵など）をステージした差分から探す。
-betterleaks git --staged --redact --no-banner -v || {
-  echo "pre-commit: betterleaks が秘密情報らしきものを見つけた。誤検知なら該当行に betterleaks:allow を書くか、git commit --no-verify で通す。" >&2
+# betterleaks 2.x の -v は検出した値を提供元の API へ送って検証する指定なので付けない。
+git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ \
+  | betterleaks stdin --git-diff --redact --no-banner || {
+  echo "pre-commit: betterleaks が秘密情報らしきものを見つけたか、実行に失敗した（上の出力を見る）。誤検知なら該当行に betterleaks:allow を書くか、git commit --no-verify で通す。" >&2
   exit 1
 }
 
