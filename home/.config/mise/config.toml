@@ -7,8 +7,10 @@
 # 1password の行は betterleaks が password = "..." と誤検知するので betterleaks:allow で外す。
 # herdr は自己更新すると mise の管理とずれるので、mise up で更新する。
 # codex は更新が速く、新モデル対応の版をすぐ試したいので、公開後24時間待つ設定から除外する。
+# agy は自己更新すると mise の管理とずれるので、下の [env] で止める。古い版は "1" を無視するので "true" にする。
 [tools]
 1password = "latest" # betterleaks:allow
+agy = "latest"
 betterleaks = "latest"
 codex = "latest"
 dotenvx = "latest"
@@ -27,6 +29,9 @@ yazi = "latest"
 "npm:@esaio/esa-cli" = { version = "latest", allow_low_downloads = true }
 "npm:svgo" = "latest"
 "npm:wrangler" = "latest"
+
+[env]
+AGY_CLI_DISABLE_AUTO_UPDATE = "true"
 
 [settings]
 minimum_release_age_excludes = ["codex"]
